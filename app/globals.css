@@ -388,3 +388,50 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .js .reveal { opacity: 1; transform: none; }
   .hero h1 .mark path { stroke-dashoffset: 0; }
 }
+
+/* ───── Round 1: comparison tables, hubs, guides, tools ───── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare thead th { background: var(--em); color: #fff; font-weight: 700; }
+.compare thead th:first-child { background: var(--em-d); }
+.compare th[scope="row"] { width: 26%; }
+.prose section + section { margin-top: 8px; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin: .35em 0; }
+.hub-intro { max-width: 760px; color: var(--ink-soft); }
+.guide-meta { color: var(--ink-soft); font-size: .92rem; margin-top: 10px; }
+.guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.guide-card { display: flex; flex-direction: column; gap: 8px; padding: 26px; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; background: var(--bg); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.guide-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.guide-card h3 { margin: 0; }
+.guide-card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.guide-card .card-link { margin-top: 8px; }
+.toc { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; background: var(--bg-2); margin: 24px 0 8px; }
+.toc p { margin: 0 0 6px; font-weight: 700; }
+.toc ol { margin: 0; padding-left: 1.2em; }
+.toc a { color: var(--em); }
+.tool { border: 1px solid var(--line); border-radius: 22px; background: var(--bg); box-shadow: var(--shadow-sm); padding: clamp(20px, 3vw, 34px); }
+.tool fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.tool legend { font-weight: 700; margin-bottom: 10px; }
+.tool-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tool label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.tool input[type="number"], .tool select { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-height: 48px; width: 100%; }
+.tool input:focus, .tool select:focus { outline: 3px solid var(--gold-l); border-color: var(--em); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; background: var(--bg-2); }
+.seg button { font: inherit; font-weight: 600; border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px; color: var(--ink-soft); }
+.seg button[aria-pressed="true"] { background: var(--em); color: #fff; }
+.tool-out { margin-top: 20px; border-radius: 18px; background: var(--em-l); padding: 22px; display: grid; gap: 14px; }
+.tool-out .big { font-family: var(--font-head); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--em-d); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tool-out small { color: var(--ink-soft); }
+.tool-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+.quiz-step h2 { font-size: 1.35rem; margin-bottom: 14px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.quiz-opts button { font: inherit; text-align: left; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; min-height: 56px; transition: border-color .2s, background .2s; }
+.quiz-opts button:hover { border-color: var(--em); background: var(--em-l); }
+.quiz-opts button strong { display: block; }
+.quiz-opts button span { font-size: .86rem; color: var(--ink-soft); }
+.quiz-progress { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; margin-bottom: 22px; }
+.quiz-progress i { display: block; height: 100%; background: var(--gold); transition: width .3s var(--ease); }
+.linkbtn { font: inherit; background: none; border: 0; color: var(--em); font-weight: 700; cursor: pointer; padding: 10px 0; min-height: 44px; }
+@media (max-width: 900px) { .tool-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tool-row { grid-template-columns: 1fr 1fr; } .tool-row label:last-child:nth-child(3) { grid-column: 1 / -1; } }
+.dd-cols { display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 0 4px; min-width: 460px; }

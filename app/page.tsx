@@ -270,6 +270,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───── PLAN YOUR BOX (tools + guides) ───── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <div>
+              <p className="eyebrow">Plan before you order</p>
+              <h2>Free tools and guides to <span className="gold">get it right first time</span></h2>
+            </div>
+            <p>Work out your box size, choose a style and prepare print-ready artwork before you ask for a quote.</p>
+          </div>
+          <div className="guide-list">
+            <Link href="/tools/box-size-calculator/" className="guide-card reveal"><p className="eyebrow">Tool</p><h3>Box Size Calculator</h3><p>Product size in, inside and outside box dimensions out. Inches or mm.</p><span className="card-link">Open the tool <span>→</span></span></Link>
+            <Link href="/tools/box-finder/" className="guide-card reveal" style={{ "--d": 1 } as React.CSSProperties}><p className="eyebrow">Tool</p><h3>Box Finder</h3><p>Four quick questions to find the box style that fits your product and budget.</p><span className="card-link">Find my box <span>→</span></span></Link>
+            <Link href="/guides/" className="guide-card reveal" style={{ "--d": 2 } as React.CSSProperties}><p className="eyebrow">Guides</p><h3>Packaging guides</h3><p>Materials, finishes, colour and artwork, explained in plain English.</p><span className="card-link">Read the guides <span>→</span></span></Link>
+          </div>
+        </div>
+      </section>
+
       {/* ───── FAQ ───── */}
       <section className="section">
         <div className="wrap">

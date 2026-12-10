@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const catLabel = { style: "Box Styles", industry: "Industries", printing: "Printing" } as const;
+const catHref = { style: "/box-styles/", industry: "/industries/", printing: "/products/" } as const;
 
 export default async function ProductPage({ params }: Props) {
   const p = getProduct((await params).slug);
@@ -52,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-            { "@type": "ListItem", position: 2, name: catLabel[p.category], item: `${site.url}/products/` },
+            { "@type": "ListItem", position: 2, name: catLabel[p.category], item: `${site.url}${catHref[p.category]}` },
             { "@type": "ListItem", position: 3, name: p.h1, item: url },
           ],
         }}
@@ -62,7 +63,7 @@ export default async function ProductPage({ params }: Props) {
         <Breadcrumbs
           items={[
             { name: "Home", href: "/" },
-            { name: catLabel[p.category], href: "/products/" },
+            { name: catLabel[p.category], href: catHref[p.category] },
             { name: p.name, href: `/${p.slug}/` },
           ]}
         />
@@ -129,6 +130,39 @@ export default async function ProductPage({ params }: Props) {
               </tbody>
             </table>
           </div>
+
+          {p.compare && (
+            <div>
+              <h2>{p.compare.title}</h2>
+              <div className="table-scroll">
+                <table className="specs compare">
+                  <thead>
+                    <tr>{p.compare.cols.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {p.compare.rows.map((r) => (
+                      <tr key={r[0]}>
+                        <th scope="row">{r[0]}</th>
+                        {r.slice(1).map((c, i) => <td key={i}>{c}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {p.sections && p.sections.length > 0 && (
+            <div className="prose">
+              {p.sections.map((sec) => (
+                <section key={sec.h}>
+                  <h2>{sec.h}</h2>
+                  {sec.body.map((t, i) => <p key={i}>{t}</p>)}
+                  {sec.list && <ul>{sec.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+                </section>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

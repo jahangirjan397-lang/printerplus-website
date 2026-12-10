@@ -1,40 +1,10 @@
-export type BoxShape = "mailer" | "rigid" | "tuck" | "pillow" | "display" | "shipper" | "label";
-export type Category = "style" | "industry" | "printing";
+import { baseSpecs, type Category, type Product } from "./catalog/base";
+import { moreStyles } from "./catalog/styles";
+import { moreIndustries } from "./catalog/industries";
 
-export type Product = {
-  slug: string;
-  name: string; // short card name
-  h1: string;
-  metaTitle: string;
-  metaDescription: string;
-  category: Category;
-  shape: BoxShape;
-  tone: "kraft" | "white" | "ink" | "rose" | "sage";
-  summary: string; // card text
-  intro: string[];
-  highlights: { title: string; text: string }[];
-  bestFor: string[];
-  specs: [string, string][];
-  faqs: { q: string; a: string }[];
-  related: string[];
-};
+export type { Product, Category, BoxShape } from "./catalog/base";
 
-const baseSpecs = (over: Partial<Record<string, string>> = {}): [string, string][] => {
-  const s: Record<string, string> = {
-    Sizes: "Fully custom — any length, width and height",
-    "Material / stock": "SBS white board, kraft board, corrugated (E, B flute), rigid chipboard",
-    Printing: "CMYK offset or digital, Pantone (PMS) spot colors, inside & outside print",
-    Finishing: "Matte or gloss lamination, soft-touch, spot UV, foil stamping, embossing / debossing",
-    "Add-ons": "Custom inserts, windows, handles, tear strips, stickers & tissue",
-    "Minimum order": "From 100 units",
-    "Turnaround": "10–12 business days after design approval",
-    Proof: "Digital proof before printing; physical samples available",
-    ...over,
-  };
-  return Object.entries(s);
-};
-
-export const products: Product[] = [
+const core: Product[] = [
   {
     slug: "custom-mailer-boxes",
     name: "Mailer Boxes",
@@ -434,6 +404,8 @@ export const products: Product[] = [
     related: ["custom-mailer-boxes", "custom-candle-boxes", "custom-bakery-boxes"],
   },
 ];
+
+export const products: Product[] = [...core, ...moreStyles, ...moreIndustries];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const byCategory = (c: Category) => products.filter((p) => p.category === c);

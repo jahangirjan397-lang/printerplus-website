@@ -31,11 +31,17 @@ export default function Footer() {
           {byCategory("printing").map((p) => <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>)}
         </div>
         <div>
-          <p className="ftr-h">Company</p>
+          <p className="ftr-h">Resources</p>
+          <Link href="/guides/">Packaging Guides</Link>
+          <Link href="/tools/box-size-calculator/">Box Size Calculator</Link>
+          <Link href="/tools/box-finder/">Box Finder</Link>
+          <p className="ftr-h" style={{ marginTop: 18 }}>Company</p>
           <Link href="/about-us/">About Us</Link>
           <Link href="/contact-us/">Contact Us</Link>
           <Link href="/get-a-quote/">Get a Quote</Link>
           <Link href="/products/">All Products</Link>
+          <Link href="/box-styles/">Box Styles</Link>
+          <Link href="/industries/">Industries</Link>
           <Link href="/privacy-policy/">Privacy Policy</Link>
           <Link href="/terms-and-conditions/">Terms &amp; Conditions</Link>
         </div>

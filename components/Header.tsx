@@ -24,16 +24,16 @@ export default function Header() {
 
           <nav className="nav" aria-label="Main">
             <div className="nav-item">
-              <Link href="/products/#styles">Box Styles</Link>
-              <div className="dd">
+              <Link href="/box-styles/">Box Styles</Link>
+              <div className="dd dd-cols">
                 {styles.map((p) => (
                   <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>
                 ))}
               </div>
             </div>
             <div className="nav-item">
-              <Link href="/products/#industries">Industries</Link>
-              <div className="dd">
+              <Link href="/industries/">Industries</Link>
+              <div className="dd dd-cols">
                 {industries.map((p) => (
                   <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>
                 ))}
@@ -44,6 +44,15 @@ export default function Header() {
                 <Link href={`/${p.slug}/`}>{p.name}</Link>
               </div>
             ))}
+            <div className="nav-item">
+              <Link href="/guides/">Resources</Link>
+              <div className="dd">
+                <Link href="/guides/">Packaging Guides</Link>
+                <Link href="/tools/box-size-calculator/">Box Size Calculator</Link>
+                <Link href="/tools/box-finder/">Box Finder</Link>
+                <Link href="/guides/packaging-artwork-checklist/">Artwork Checklist</Link>
+              </div>
+            </div>
             <div className="nav-item"><Link href="/about-us/">About</Link></div>
             <div className="nav-item"><Link href="/contact-us/">Contact</Link></div>
           </nav>
@@ -57,6 +66,10 @@ export default function Header() {
               {styles.map((p) => <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>)}
               <p className="mnav-h">Industries</p>
               {industries.map((p) => <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>)}
+              <p className="mnav-h">Resources</p>
+              <Link href="/guides/">Packaging Guides</Link>
+              <Link href="/tools/box-size-calculator/">Box Size Calculator</Link>
+              <Link href="/tools/box-finder/">Box Finder</Link>
               <p className="mnav-h">More</p>
               {printing.map((p) => <Link key={p.slug} href={`/${p.slug}/`}>{p.name}</Link>)}
               <Link href="/about-us/">About Us</Link>
